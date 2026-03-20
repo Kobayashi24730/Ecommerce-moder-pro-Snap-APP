@@ -3,12 +3,12 @@ import { delProdutos } from "../services/servicesProdutos";
 
 export function useExcluirProduto() {
 
-  const useClient = useQueryClient();
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => delProdutos(id),
 
     onSuccess: () => {
-      useClient.invalidateQueries({ queryKey: ["produtos"] });
+      queryClient.invalidateQueries({ queryKey: ["produtos"] });
     }
   });
 }

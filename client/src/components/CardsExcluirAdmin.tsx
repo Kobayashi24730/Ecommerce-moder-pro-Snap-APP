@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useExcluirProduto } from "../hooks/usefetchDelProdutos.ts";
-import { preinitModule } from "react-dom";
 
 type Produto = {
   id: number,
@@ -14,13 +13,10 @@ type Props = {
 
 export default function ExcluirProdutoCard({ produto }: Props) {
   const { mutate } = useExcluirProduto();
-  const [motivo, setMotivo] = useState<String>("");
+  const [motivo, setMotivo] = useState<string>("");
 
   async function OnsubumitInfos() {
-    mutate(
-      {
-        id: produto.id,
-      },
+    mutate(produto.id,
       {
         onSuccess: () => {
           alert("Produto excluido com sucesso!!");
