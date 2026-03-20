@@ -5,10 +5,10 @@ export function useEditiProdutos() {
   const QueryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, nome, preco, quantity }) => editProduto(),
+    mutationFn: ({ id, nome, preco, quantity }) => editProduto(id, nome, preco, quantity),
 
     onSuccess: () => {
-      QueryClient.invalidateQueries(["produtos"]);
+      QueryClient.invalidateQueries({ queryKey: ["produtos"] });
     }
   });
 }

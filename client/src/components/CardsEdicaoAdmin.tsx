@@ -16,22 +16,22 @@ export default function EditProdutoCard({ produto }: Props) {
   const { mutate } = useEditiProdutos();
   const [novonome, setNome] = useState<string>(produto.nome);
   const [novopreco, setPreco] = useState<string>(String(produto.preco));
-  const [novaquantidy, setQuantidy] = useState<number>(produto.quantity);
+  const [novaquantity, setQuantity] = useState<number>(produto.quantity);
 
   useEffect(() => {
     setNome(produto.nome);
     setPreco(String(produto.preco));
-    setQuantidy(produto.quantity);
+    setQuantity(produto.quantity);
   }, [produto]);
 
   function onSubmitInfos() {
-    mutate(
-      produto.id,
-      novonome,
-      Number(novopreco),
-      Number(novaquantidy)
-    );
-    alert("Produto Atualizado!!")
+    mutate({
+      id: produto.id,
+      nome: novonome,
+      preco: Number(novopreco),
+      quantity: Number(novaquantity)
+    });
+    alert("Produto Atualizado!!");
   }
 
   return (
@@ -65,7 +65,7 @@ export default function EditProdutoCard({ produto }: Props) {
           <input
             type="number"
             placeholder="Nova quantidade"
-            value={novaquantidy}
+            value={novaquantity}
             onChange={(e) => setQuantidy(Number(e.target.value))}
           />
 

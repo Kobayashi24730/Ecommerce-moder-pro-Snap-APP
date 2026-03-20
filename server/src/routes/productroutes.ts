@@ -17,7 +17,7 @@ const router = Router();
 
 router.get("/produtos", getProdutos);
 router.post("/addprodutos", addProdutos);
-router.get("/editarproduto", editarProduto);
+router.put("/editarproduto", editarProduto);
 router.get("/excluirproduto", excluirProduto);
 router.get("/topvendidos", TopVendidos);
 router.post("/addclient", AddClients);
