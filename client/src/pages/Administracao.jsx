@@ -2,6 +2,7 @@ import "../styles/AdministracaoStyles.css";
 import { useEffect, useState } from "react";
 import { useProdutos } from "../hooks/usefetch";
 import EditProdutoCard from "../components/CardsEdicaoAdmin";
+import ExcluirProdutoCard from "../components/CardsExcluirAdmin.tsx";
 
 export default function Administracao() {
   const [texto, setTexto] = useState("Produtos");
@@ -11,6 +12,7 @@ export default function Administracao() {
   const [pagina, setPagina] = useState(1);
   const { data, isLoading, error } = useProdutos();
   const [produtoEditado, setprodutoEditado] = useState(null);
+  const [produtoExluir, setProdutoExluir] = useState(null);
   const itensPorPagina = 6;
 
   useEffect(() => {
@@ -141,7 +143,10 @@ export default function Administracao() {
                       Editar
                     </button>
 
-                    <button className="btn excluir">
+                    <button
+                      className="btn excluir"
+                      onClick={() => setProdutoExluir(produto)}
+                    >
                       Excluir
                     </button>
 
@@ -218,6 +223,13 @@ export default function Administracao() {
         <div className="modal">
           <div className="modal-card">
             <EditProdutoCard produto={produtoEditado} onClose={() => setprodutoEditado(null)} />
+          </div>
+        </div>
+      }
+      {produtoExluir &&
+        <div className="modal">
+          <div className="modal-card">
+            <ExcluirProdutoCard produto={produtoExluir} onClose={() => setProdutoExluir(null)} />
           </div>
         </div>
       }

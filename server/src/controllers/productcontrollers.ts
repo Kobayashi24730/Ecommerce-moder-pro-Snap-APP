@@ -129,7 +129,7 @@ export const excluirProduto = async (req: Request, res: Response) => {
   try {
     const { id } = req.body;
 
-    if (id == null || nome == null || sku == null) {
+    if (id == null) {
       return res.status(400).json({
         error: "Parametros ID,SKU e Nome sao necessarios!!"
       });
