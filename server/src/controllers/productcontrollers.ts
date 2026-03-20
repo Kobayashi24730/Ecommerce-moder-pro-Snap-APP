@@ -100,6 +100,8 @@ export const editarProduto = async (req: Request, res: Response) => {
       });
     }
 
+    console.log("Infos chegaram no backend!!")
+
     const edicao = await db.execute(sql`
       UPDATE produtos 
       SET nome = ${nome},
