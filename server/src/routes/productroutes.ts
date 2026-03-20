@@ -20,7 +20,7 @@ const router = Router();
 router.get("/produtos", getProdutos);
 router.post("/addprodutos", addProdutos);
 router.put("/editarproduto", editarProduto);
-router.delete("/excluirproduto", excluirProduto);
+router.delete("/excluirproduto/:id", excluirProduto);
 
 router.post("/addclient", AddClients);
 router.get("/getclient", getClients);
