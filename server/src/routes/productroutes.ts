@@ -9,7 +9,9 @@ import {
   taxa_sucesso,
   vendas_vs_vendas_ano_anterior,
   excluirProduto,
-  editarProduto
+  editarProduto,
+  editarClient,
+  excluirClient
 } from "../controllers/productcontrollers";
 import { Router } from "express";
 
@@ -18,10 +20,14 @@ const router = Router();
 router.get("/produtos", getProdutos);
 router.post("/addprodutos", addProdutos);
 router.put("/editarproduto", editarProduto);
-router.get("/excluirproduto", excluirProduto);
-router.get("/topvendidos", TopVendidos);
+router.delete("/excluirproduto", excluirProduto);
+
 router.post("/addclient", AddClients);
 router.get("/getclient", getClients);
+router.put("/editarclient", editarClient);
+router.delete("/excluirclient", excluirClient);
+
+router.get("/topvendidos", TopVendidos);
 router.get("/getatualizacoes", getAtualizacoes);
 router.get("/allvendas", AllVendas);
 router.get("/taxasucesso", taxa_sucesso);

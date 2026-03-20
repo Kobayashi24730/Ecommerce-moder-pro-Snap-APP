@@ -129,9 +129,9 @@ export const excluirProduto = async (req: Request, res: Response) => {
   try {
     const { id } = req.body;
 
-    if (id == null) {
+    if (id == null || nome == null || sku == null) {
       return res.status(400).json({
-        error: "Parametros ID ou SKU sao necessarios!!"
+        error: "Parametros ID,SKU e Nome sao necessarios!!"
       });
     }
     const del = await db.delete(produtos).where(eq(produtos.id, Number(id)));

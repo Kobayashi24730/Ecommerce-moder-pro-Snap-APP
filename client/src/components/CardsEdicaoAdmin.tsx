@@ -25,13 +25,22 @@ export default function EditProdutoCard({ produto }: Props) {
   }, [produto]);
 
   function onSubmitInfos() {
-    mutate({
-      id: produto.id,
-      nome: novonome,
-      preco: Number(novopreco),
-      quantity: Number(novaquantity)
-    });
-    alert("Produto Atualizado!!");
+    mutate(
+      {
+        id: produto.id,
+        nome: novonome,
+        preco: Number(novopreco),
+        quantity: Number(novaquantity)
+      },
+      {
+        onSuccess: () => {
+          alert("Produto editado com sucesso!!");
+        },
+        onError: () => {
+          alert("Erro ao editar produto!!");
+        }
+      }
+    );
   }
 
   return (
@@ -66,7 +75,7 @@ export default function EditProdutoCard({ produto }: Props) {
             type="number"
             placeholder="Nova quantidade"
             value={novaquantity}
-            onChange={(e) => setQuantidy(Number(e.target.value))}
+            onChange={(e) => setQuantity(Number(e.target.value))}
           />
 
           <button onClick={onSubmitInfos}>

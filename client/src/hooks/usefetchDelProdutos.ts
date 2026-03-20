@@ -1,11 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { delProdutos } from "../services/servicesProdutos";
 
-export function ExcluirProduto() {
-  return useQuery({
-    queryKey: ["produto"],
-    queryFn: delProdutos,
-    retry: 2,
-    staleTime: 1000 * 60 * 5
+export function useExcluirProduto() {
+
+  const useClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id }): { id: Number } => delProdutos(id);
+
+    onSuccess: () => {
+      useClient.invalidateQueries({ queryKey: ["produtos"] });
+    }
   });
 }

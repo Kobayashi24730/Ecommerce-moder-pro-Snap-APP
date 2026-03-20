@@ -78,7 +78,7 @@ export async function delProdutos(id: number) {
 }
 
 export async function editProduto(id: number, nome: string, preco: number, quantity: number) {
-  const response = await fetch(`${API_URL}/editarproduto/${id}`, {
+  const response = await fetch(`${API_URL}/editarproduto`, {
     method: "PUT",
     headers: { 'Content-Type': 'application/json', },
     body: JSON.stringify({
