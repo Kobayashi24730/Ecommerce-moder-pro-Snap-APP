@@ -93,8 +93,8 @@ export const addProdutos = async (req: Request, res: Response) => {
 
 export const editarProduto = async (req: Request, res: Response) => {
   try {
-    const { id, sku, nome, preco, quantity } = req.body;
-    if (id == null || sku == null) {
+    const { id, nome, preco, quantity } = req.body;
+    if (id == null) {
       return res.status(400).json({
         error: "Parametros IS e SKU necessarios para edicao!!"
       });
@@ -125,7 +125,7 @@ export const editarProduto = async (req: Request, res: Response) => {
 
 export const excluirProduto = async (req: Request, res: Response) => {
   try {
-    const { id, sku } = req.body;
+    const { id } = req.body;
 
     if (id == null || sku == null) {
       return res.status(400).json({

@@ -7,14 +7,18 @@ import {
   AddClients,
   AllVendas,
   taxa_sucesso,
-  vendas_vs_vendas_ano_anterior
+  vendas_vs_vendas_ano_anterior,
+  editarProduto,
+  excluirProduto
 } from "../controllers/productcontrollers";
-import { Router } from "express";
+import { Router } from "express;
 
 const router = Router();
 
 router.get("/produtos", getProdutos);
 router.post("/addprodutos", addProdutos);
+router.get("/editarproduto", editarProduto);
+router.get("/excluirproduto", excluirProduto);
 router.get("/topvendidos", TopVendidos);
 router.post("/addclient", AddClients);
 router.get("/getclient", getClients);

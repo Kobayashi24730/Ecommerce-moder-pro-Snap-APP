@@ -34,6 +34,11 @@ export interface vendas_vs_vendas_ano_anterior {
   crecimento: number;
 }
 
+export interface editProduto {
+  nome: string;
+  valor: number;
+}
+
 export async function getProdutos(): Promise<Produtos[]> {
   const response = await fetch(`${API_URL}/produtos`);
 
@@ -61,7 +66,7 @@ export async function addProdutos(produto: Omit<Produtos, "id">) {
 }
 
 export async function delProdutos(id: number) {
-  const response = await fetch(`${API_URL}/delprodutos/${id}`, {
+  const response = await fetch(`${API_URL}/excluirproduto/${id}`, {
     method: "DELETE"
   });
 
@@ -72,6 +77,21 @@ export async function delProdutos(id: number) {
   return response.json();
 }
 
+export async function editProduto(id: number, nome: string, preco: number, quantity: number) {
+  const response = await fetch(`${API_URL}/editarproduto/${id}`, {
+    method: "PUT",
+    headers: { 'Content-Type': 'application/json', },
+    body: JSON.stringify({
+      nome, preco, quantity
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Erro ao editar produto!!");
+  }
+
+  return response.json();
+}
 export async function TopProdutos(): Promise<ProdutosTop[]> {
   const response = await fetch(`${API_URL}/topvendidos`);
 

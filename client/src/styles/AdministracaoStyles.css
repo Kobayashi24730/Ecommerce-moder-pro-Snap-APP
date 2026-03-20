@@ -511,6 +511,101 @@ tbody tr:hover {
 
 }
 
+/* =========================
+   CARD EDIÇÃO PRODUTO
+========================= */
+
+.card-edicao {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* bloco info atual */
+.card-info {
+  background: #f9fbff;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e3e8ef;
+}
+
+.card-info h2 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.card-info p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+/* bloco edição */
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-form h2 {
+  font-size: 16px;
+  color: #333;
+}
+
+/* inputs */
+.card-form input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.card-form input:focus {
+  border-color: #0078d4;
+  box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.15);
+}
+
+/* botão */
+.card-form button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #0078d4;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card-form button:hover {
+  background: #005fa3;
+  transform: translateY(-1px);
+}
+
+/* aviso */
+.card-form small {
+  font-size: 12px;
+  color: #888;
+}
+
+/* footer */
+.card-footer {
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  .modal-card {
+    width: 90%;
+    padding: 20px;
+  }
+}
 
 /* =========================
    RESPONSIVO
