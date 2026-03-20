@@ -8,10 +8,10 @@ import {
   AllVendas,
   taxa_sucesso,
   vendas_vs_vendas_ano_anterior,
-  editarProduto,
-  excluirProduto
+  excluirProduto,
+  editarProduto
 } from "../controllers/productcontrollers";
-import { Router } from "express;
+import { Router } from "express";
 
 const router = Router();
 
