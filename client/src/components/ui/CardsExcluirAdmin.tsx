@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useExcluirProduto } from "../hooks/usefetchDelProdutos.ts";
+import { useExcluirProduto } from "../hooks/usefetchDelProdutos";
 
 type Produto = {
   id: number,

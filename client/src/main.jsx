@@ -4,7 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-import MenuLaterral from "./components/MenuLaterral";
+import MenuLaterral from "./components/layout/MenuLaterral";
 import Home from "./pages/Home";
 import TabellaAllPages from "./components/TabelaAllProdutosPageTwo";
 import Administracao from "./pages/Administracao";

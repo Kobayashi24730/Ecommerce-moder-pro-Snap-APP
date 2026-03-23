@@ -1,8 +1,9 @@
 import "../styles/AdministracaoStyles.css";
 import { useEffect, useState } from "react";
 import { useProdutos } from "../hooks/usefetch";
-import EditProdutoCard from "../components/CardsEdicaoAdmin";
-import ExcluirProdutoCard from "../components/CardsExcluirAdmin.tsx";
+import EditProdutoCard from "../components/ui/CardsEdicaoAdmin";
+import ExcluirProdutoCard from "../components/ui/CardsExcluirAdmin";
+import AddProdutocard from "../components/ui/CardsAddProdutAdmin";
 
 export default function Administracao() {
   const [texto, setTexto] = useState("Produtos");

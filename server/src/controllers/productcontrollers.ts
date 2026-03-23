@@ -127,11 +127,11 @@ export const editarProduto = async (req: Request, res: Response) => {
 
 export const excluirProduto = async (req: Request, res: Response) => {
   try {
-    const { id } = req.body;
+    const { id } = req.params;
 
     if (id == null) {
       return res.status(400).json({
-        error: "Parametros ID,SKU e Nome sao necessarios!!"
+        error: "Parametro ID e obrigatório!!"
       });
     }
     const del = await db.delete(produtos).where(eq(produtos.id, Number(id)));
@@ -157,7 +157,7 @@ export const editarClient = async (req: Request, res: Response) => {
 
     if (id == null || nome == null || email == null || senha == null) {
       return res.status(400).json({
-        error: "Parametros ID,Nome,Email,senha sao obrigatórios!!"
+        error: "Parametros Id,Nome,Email,senha sao obrigatórios!!"
       });
     }
     const hash = await bcrypt.hash(senha, 10);
@@ -188,15 +188,15 @@ export const editarClient = async (req: Request, res: Response) => {
 export const excluirClient = async (req: Request, res: Response) => {
   try {
 
-    const { nome, email } = req.body;
+    const { id } = req.body;
 
-    if (nome == null || email == null) {
+    if (id == null) {
       return res.status(400).json({
         error: "Erro ao excluir client"
       });
     }
 
-    const del = await db.delete(clients).where(eq(clients.email, email));
+    const del = await db.delete(clients).where(eq(clients.id, id));
 
     return res.status(200).json({
       sucesso: true,

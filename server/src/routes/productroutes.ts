@@ -25,7 +25,7 @@ router.delete("/excluirproduto/:id", excluirProduto);
 router.post("/addclient", AddClients);
 router.get("/getclient", getClients);
 router.put("/editarclient", editarClient);
-router.delete("/excluirclient", excluirClient);
+router.delete("/excluirclient/:id", excluirClient);
 
 router.get("/topvendidos", TopVendidos);
 router.get("/getatualizacoes", getAtualizacoes);

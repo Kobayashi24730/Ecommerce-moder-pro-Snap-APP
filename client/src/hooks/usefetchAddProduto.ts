@@ -1,11 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
-import { addProdutos, Produtos } from "../services/servicesProdutos";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { addProdutos } from "../services/servicesProdutos";
 
-export function addproduto() {
-  return useQuery<Produtos[]>({
-    queryKey: ["produtos"],
-    queryFn: addProdutos,
-    retry: 2,
-    staleTime: 1000 * 60 * 5
+export function useAddProduto() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (produto) => addProdutos(produto),
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["produtos"] });
+    }
   });
 }
