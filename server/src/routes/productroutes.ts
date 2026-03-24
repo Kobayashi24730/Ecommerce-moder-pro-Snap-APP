@@ -11,7 +11,8 @@ import {
   excluirProduto,
   editarProduto,
   editarClient,
-  excluirClient
+  excluirClient,
+  getUser
 } from "../controllers/productcontrollers";
 import { Router } from "express";
 
@@ -26,6 +27,7 @@ router.post("/addclient", AddClients);
 router.get("/getclient", getClients);
 router.put("/editarclient", editarClient);
 router.delete("/excluirclient/:id", excluirClient);
+router.get("/getuser", getUser);
 
 router.get("/topvendidos", TopVendidos);
 router.get("/getatualizacoes", getAtualizacoes);

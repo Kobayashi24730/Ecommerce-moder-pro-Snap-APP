@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useAddClient from "../../hooks/usefetchAddClient";
+import "../../styles/cardLoginRegister.css";
 
 export default function layoutLoginRegister() {
   const { mutate } = useAddClient();

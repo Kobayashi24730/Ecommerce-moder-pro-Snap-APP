@@ -229,12 +229,12 @@ export const TopVendidos = async (req: Request, res: Response) => {
 
   } catch (err: any) {
     console.log("Erro ao coletar Top produtos:", err);
-    return res.status(500).json({
+    return res.status(500).json(
       sucesso: false,
       mensagem: "Top Produtos nao encontrados.",
       dado: err.message,
     });
-  }
+}
 };
 
 export const AllVendas = async (req: Request, res: Response) => {
@@ -297,6 +297,50 @@ export const vendas_vs_vendas_ano_anterior = async (req: Request, res: Response)
     return res.status(500).json({
       sucesso: false,
       mensagem: "Erro ao coletar dados da api!!",
+      data: err.message
+    });
+  }
+}
+
+export const getUser = async (req: Request, res: Response) => {
+  try {
+    const { email, senha } = req.body;
+
+    if (email == null || senha == null) {
+      return res.status(400).json({
+        mensagem: "Erro, todos os parametros sao obrigatorios!!"
+      });
+    }
+
+    const user = await db.select().from(clients).where(eq(clients.email, email));
+    if (user.length === 0) {
+      return res.status(404).json({
+        sucesso: false,
+        mensagem: "Erro, usuario nao encontrado!!"
+      });
+    }
+
+    const usuario = user[0];
+    const isValid = await bcrypt.compare(senha, usuario.senha);
+
+    if (!isValid) {
+      return res.status(401).json({
+        sucesso: false,
+        mensagem: "Erro, senha do usuario invalida!!"
+      });
+    }
+
+    const { senha: _, ...dataSemSenha } = usuario;
+
+    return res.status(200).json({
+      "clients": dataSemSenha
+    });
+
+  } catch (err: any) {
+    console.log("Erro ao coletar dados do user: ", err);
+    return res.status(500).json({
+      sucesso: false,
+      mensagem: "Erro ao coletar dados do user",
       data: err.message
     });
   }
