@@ -216,7 +216,7 @@ export const excluirClient = async (req: Request, res: Response) => {
 export const TopVendidos = async (req: Request, res: Response) => {
   try {
     const all = await db.execute(sql`
-      SELECT id,nome, vendas AS total_vendas
+      SELECT id, nome, vendas AS total_vendas
       FROM produtos 
       ORDER BY vendas DESC LIMIT 5
     `);
@@ -235,7 +235,7 @@ export const TopVendidos = async (req: Request, res: Response) => {
       dado: err.message
     });
   }
-};
+}
 
 export const AllVendas = async (req: Request, res: Response) => {
   try {
