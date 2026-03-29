@@ -196,7 +196,7 @@ export const excluirClient = async (req: Request, res: Response) => {
       });
     }
 
-    const del = await db.delete(clients).where(eq(clients.id, id));
+    const del = await db.delete(clients).where(eq(clients.id, Number(id)));
 
     return res.status(200).json({
       sucesso: true,
@@ -377,7 +377,7 @@ export const AddClients = async (req: Request, res: Response) => {
     const { nome, senha, email, cargo } = req.body;
 
     if (nome == null || senha == null || email == null) {
-      res.status(400).json({
+      return res.status(400).json({
         error: "Erro parametros Nome,Email,senha sao obrigatórios!",
       })
     }
