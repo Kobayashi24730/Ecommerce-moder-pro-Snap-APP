@@ -1,0 +1,97 @@
+/* VARIABLES - MICROSOFT MODERN STYLE */
+
+:root {
+
+  /* Colors */
+  --ms-primary: #0078d4; /* Microsoft Blue */
+  --ms-primary-hover: #005a9e;
+  --ms-bg-light: #f3f2f1;
+  --ms-bg-white: #ffffff;
+  --ms-border: #edebe9;
+  --ms-text-main: #323130;
+  --ms-text-secondary: #605e5c;
+  --ms-success: #107c10;
+  --ms-danger: #a4262c;
+
+  /* Shadows */
+  --ms-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --ms-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --ms-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Radius */
+  --ms-radius: 4px; /* Microsoft style is more squared/subtle */
+  --ms-radius-md: 8px;
+
+}
+
+/* RESET & BASE */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--ms-bg-light);
+  color: var(--ms-text-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* LAYOUT GERAL */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.conteudo {
+  margin-left: 250px;
+  padding: 32px;
+  width: calc(100% - 250px);
+  transition: all 0.3s ease;
+  animation: fadeIn 0.5s ease;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ms-bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8c6c4;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a19f9d;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 1024px) {
+  .conteudo {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+}
