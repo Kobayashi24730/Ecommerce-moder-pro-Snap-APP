@@ -255,7 +255,7 @@ export const AllVendas = async (req: Request, res: Response) => {
       data: err.message
     });
   }
-}
+};
 
 export const taxa_sucesso = async (req: Request, res: Response) => {
   try {
@@ -278,7 +278,7 @@ export const taxa_sucesso = async (req: Request, res: Response) => {
       dado: err.message
     });
   }
-}
+};
 
 export const vendas_vs_vendas_ano_anterior = async (req: Request, res: Response) => {
   try {
@@ -300,7 +300,7 @@ export const vendas_vs_vendas_ano_anterior = async (req: Request, res: Response)
       data: err.message
     });
   }
-}
+};
 
 export const getUser = async (req: Request, res: Response) => {
   try {
@@ -344,7 +344,7 @@ export const getUser = async (req: Request, res: Response) => {
       data: err.message
     });
   }
-}
+};
 
 export const getClients = async (req: Request, res: Response) => {
   try {
@@ -433,4 +433,4 @@ export const getAtualizacoes = async (req: Request, res: Response) => {
       data: err.message
     });
   }
-}
+};
