@@ -232,7 +232,7 @@ export const TopVendidos = async (req: Request, res: Response) => {
     return res.status(500).json({
       sucesso: false,
       mensagem: "Top Produtos nao encontrados.",
-      dado: err.message,
+      dado: err.message
     });
 }
 };
