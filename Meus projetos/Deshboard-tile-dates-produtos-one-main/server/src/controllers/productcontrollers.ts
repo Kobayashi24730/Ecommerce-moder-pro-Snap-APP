@@ -379,7 +379,7 @@ export const AddClients = async (req: Request, res: Response) => {
     if (nome == null || senha == null || email == null) {
       return res.status(400).json({
         error: "Erro parametros Nome,Email,senha sao obrigatórios!",
-      })
+      });
     }
 
     const hash = await bcrypt.hash(senha, 10);
