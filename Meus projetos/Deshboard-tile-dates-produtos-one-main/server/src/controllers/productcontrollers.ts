@@ -213,29 +213,29 @@ export const excluirClient = async (req: Request, res: Response) => {
   }
 };
 
-// export const TopVendidos = async (req: Request, res: Response) => {
-//   try {
-//     const all = await db.execute(sql`
-//       SELECT id, nome, vendas AS total_vendas
-//       FROM produtos
-//       ORDER BY vendas DESC
-//       LIMIT 5
-//     `);
-//     return res.status(200).json({
-//       sucesso: true,
-//       mensagem: "Top Produtos encontrados com sucesso!",
-//       dado: all.rows
-//     });
+export const TopVendidos = async (req: Request, res: Response) => {
+   try {
+     const all = await db.execute(sql`
+       SELECT id, nome, vendas AS total_vendas
+       FROM produtos
+       ORDER BY vendas DESC
+       LIMIT 5
+     `);
+     return res.status(200).json({
+       sucesso: true,
+       mensagem: "Top Produtos encontrados com sucesso!",
+       dado: all.rows
+     });
 
-//   } catch (err: any) {
-//     console.log("Erro ao coletar Top produtos:", err);
-//     return res.status(500).json({
-//       sucesso: false,
-//       mensagem: "Top Produtos nao encontrados.",
-//       dado: err.message
-//     });
-//   }
-// };
+   } catch (err: any) {
+     console.log("Erro ao coletar Top produtos:", err);
+     return res.status(500).json({
+       sucesso: false,
+       mensagem: "Top Produtos nao encontrados.",
+       dado: err.message
+     });
+   }
+};
 
 export const AllVendas = async (req: Request, res: Response) => {
   try {
@@ -285,12 +285,12 @@ export const vendas_vs_vendas_ano_anterior = async (req: Request, res: Response)
     const result = await db.execute(sql`SELECT SUM(vendas) as vendas, SUM(vendas_ano_anterior) AS vendas_ano_anterior FROM produtos`);
     const vendas = Number(result.rows[0].vendas);
     const passado = Number(result.rows[0].vendas_ano_anterior);
-    const crecimento = passado === 0 ? 0 : ((vendas - passado) / passado) * 100;
+    const crescimento = passado === 0 ? 0 : ((vendas - passado) / passado) * 100;
 
     return res.status(200).json({
       sucesso: true,
       mensagem: "Data coletada com sucesso!!",
-      data: crecimento
+      data: crescimento
     });
   } catch (err: any) {
     console.log("Erro ao coletar data: ", err);
