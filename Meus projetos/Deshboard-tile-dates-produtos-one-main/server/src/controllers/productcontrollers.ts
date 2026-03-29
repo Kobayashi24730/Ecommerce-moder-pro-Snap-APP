@@ -213,29 +213,29 @@ export const excluirClient = async (req: Request, res: Response) => {
   }
 };
 
-export const TopVendidos = async (req: Request, res: Response) => {
-  try {
-    const all = await db.execute(sql`
-      SELECT id, nome, vendas AS total_vendas
-      FROM produtos 
-      ORDER BY vendas DESC LIMIT 5
-    `);
-
-    return res.status(200).json({
-      sucesso: true,
-      mensagem: "Top Produtos encontrados com sucesso!",
-      dado: all.rows
-    });
-
-  } catch (err: any) {
-    console.log("Erro ao coletar Top produtos:", err);
-    return res.status(500).json({
-      sucesso: false,
-      mensagem: "Top Produtos nao encontrados.",
-      dado: err.message
-    });
-  }
-}
+//export const TopVendidos = async (req: Request, res: Response) => {
+//  try {
+//    const all = await db.execute(sql`
+//      SELECT id, nome, vendas AS total_vendas
+//      FROM produtos
+//      ORDER BY vendas DESC
+//      LIMIT 5
+//    `);
+//    return res.status(200).json({
+//      sucesso: true,
+//      mensagem: "Top Produtos encontrados com sucesso!",
+//      dado: all.rows
+//    });
+//
+//  } catch (err: any) {
+//    console.log("Erro ao coletar Top produtos:", err);
+//    return res.status(500).json({
+//      sucesso: false,
+//      mensagem: "Top Produtos nao encontrados.",
+//      dado: err.message
+//    });
+//  }
+//}
 
 export const AllVendas = async (req: Request, res: Response) => {
   try {
