@@ -388,7 +388,7 @@ export const AddClients = async (req: Request, res: Response) => {
     if (emailExits.length > 0) {
       return res.status(400).json({
         error: "Erro Email ja cadastrado",
-      })
+      });
     }
 
     const all = await db.insert(clients).values({
@@ -402,7 +402,7 @@ export const AddClients = async (req: Request, res: Response) => {
       sucesso: true,
       mensagem: "Usuarios criado com sucesso!",
       dado: all[0],
-    })
+    });
   } catch (err: any) {
     console.log("Erro ao coletar as informacoes dos usuarios: ", err);
     return res.status(500).json({
