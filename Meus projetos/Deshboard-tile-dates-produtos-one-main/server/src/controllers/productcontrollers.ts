@@ -234,7 +234,7 @@ export const TopVendidos = async (req: Request, res: Response) => {
       mensagem: "Top Produtos nao encontrados.",
       dado: err.message
     });
-}
+  }
 };
 
 export const AllVendas = async (req: Request, res: Response) => {
