@@ -282,7 +282,7 @@ export const taxa_sucesso = async (req: Request, res: Response) => {
 
 export const vendas_vs_vendas_ano_anterior = async (req: Request, res: Response) => {
   try {
-    const result = await db.execute(sql`SELECT SUM(vendas) as vendas,SUM (vendas_ano_anterior) AS vendas_ano_anterior FROM produtos`);
+    const result = await db.execute(sql`SELECT SUM(vendas) as vendas, SUM(vendas_ano_anterior) AS vendas_ano_anterior FROM produtos`);
     const vendas = Number(result.rows[0].vendas);
     const passado = Number(result.rows[0].vendas_ano_anterior);
     const crecimento = passado === 0 ? 0 : ((vendas - passado) / passado) * 100;
