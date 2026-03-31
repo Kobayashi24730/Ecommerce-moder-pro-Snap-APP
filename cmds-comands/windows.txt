@@ -1,0 +1,5 @@
+PS C:\Users\Ajent> sfc /scannow
+
+PS C:\Users\Ajent> dism /online /cleanup-image /restorehealth
+
+PS C:\Users\Ajent> ipconfig /flushdns
